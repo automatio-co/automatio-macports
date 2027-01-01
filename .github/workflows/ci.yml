@@ -25,7 +25,8 @@ jobs:
       - name: Use this folder as a port source
         run: |
           sudo mkdir -p /opt/src && sudo cp -R "$GITHUB_WORKSPACE" /opt/src/ports && sudo chmod -R a+rX /opt/src
-          sudo sed -i '' 's|^rsync://|file:///opt/src/ports [nosync]\n&|' /opt/local/etc/macports/sources.conf
+          sudo perl -pi -e 's|^rsync://|file:///opt/src/ports [nosync]\nrsync://|' /opt/local/etc/macports/sources.conf
+          grep -v '^#' /opt/local/etc/macports/sources.conf
           (cd /opt/src/ports && sudo portindex)
           sudo port sync
       - run: port lint --nitpick automatio
