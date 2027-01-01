@@ -1,0 +1,43 @@
+name: CI
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  port:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove Homebrew from the way, install MacPorts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo mv /opt/homebrew /opt/homebrew-off 2>/dev/null || true
+          url=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/macports/macports-base/releases/latest | grep -o 'https://[^"]*-15-Sequoia\.pkg' | head -1)
+          echo "$url"; curl -fsSL -o /tmp/mp.pkg "$url"
+          sudo installer -pkg /tmp/mp.pkg -target /
+          echo /opt/local/bin >> "$GITHUB_PATH"; echo /opt/local/sbin >> "$GITHUB_PATH"
+      - name: Use this folder as a port source
+        run: |
+          sudo mkdir -p /opt/src && sudo cp -R "$GITHUB_WORKSPACE" /opt/src/ports && sudo chmod -R a+rX /opt/src
+          sudo sed -i '' 's|^rsync://|file:///opt/src/ports [nosync]\n&|' /opt/local/etc/macports/sources.conf
+          (cd /opt/src/ports && sudo portindex)
+          sudo port sync
+      - run: port lint --nitpick automatio
+      - run: sudo port -vst install automatio
+      - run: sudo port test automatio
+      - name: Use the program
+        run: |
+          sw_vers; uname -m; xcodebuild -version
+          port contents automatio
+          automatio --version | tee v.txt; grep -q 1.1.0 v.txt
+          man -P cat automatio | head -20
+          automatio completion zsh | diff - /opt/local/share/zsh/site-functions/_automatio
+          if AUTOMATIO_API_KEY=wrong-key-for-a-test automatio me > out.txt 2>&1; then cat out.txt; exit 1; fi
+          cat out.txt
+      - run: sudo port uninstall automatio
