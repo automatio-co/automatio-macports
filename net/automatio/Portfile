@@ -50,6 +50,7 @@ checksums           ${distname}${extract.suffix} \
                         sha256  c9da19d1609547f75d779ae399f2e1bbc7d9001896e25c839055d41da02db562 \
                         size    35887
 
+# wincred and mousetrap of go.mod are for Windows only and not listed
 go.vendors          golang.org/x/term \
                         lock    v0.49.0 \
                         rmd160  dee24297d2010efde79fd4a7faf8f06e69d5d9d9 \
@@ -86,21 +87,11 @@ go.vendors          golang.org/x/term \
                         rmd160  c42a9332a2c2f3074c6f7e8d37a58d6148d2af08 \
                         sha256  c4df56f2012a7d16471418245e78b5790569e27bbe8d72a860d7117a801a7fae \
                         size    92950 \
-                    github.com/inconshreveable/mousetrap \
-                        lock    v1.1.0 \
-                        rmd160  88f9577df93ac0f8801d8960adc7f28e38867f3e \
-                        sha256  f69af10ff08c0e87f92dac3ee5172d8ed02463725b74edfc8943ef018a1a632d \
-                        size    5343 \
                     github.com/godbus/dbus/v5 \
                         lock    v5.2.2 \
                         rmd160  246dd5e5235b59b789f02727588f70369b0f13bd \
                         sha256  4255168f8ba1a60120341af5d5c0a5f4d956caa1de5e7dd2147efe65f761898c \
                         size    79076 \
-                    github.com/danieljoos/wincred \
-                        lock    v1.2.3 \
-                        rmd160  db57f71b196856a5ed8959f2815892fd99b25554 \
-                        sha256  cd3e8fe596d1c69606c07f47188f5554678e9d096185312f85e08bdfb8ba5a63 \
-                        size    10585 \
                     github.com/cpuguy83/go-md2man/v2 \
                         lock    v2.0.6 \
                         rmd160  f1a0f3ea4b3327a78aa1e69feb4fe31360b05ae8 \

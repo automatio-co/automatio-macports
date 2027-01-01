@@ -30,7 +30,9 @@ jobs:
           (cd /opt/src/ports && sudo portindex)
           sudo port sync
       - run: port lint --nitpick automatio
-      - run: sudo port -vst install automatio
+      - name: Go first, its big archive does not survive trace mode here
+        run: sudo port -N install go
+      - run: sudo port -vst install automatio || { sudo port clean automatio; echo 'TRACE MODE FAILED'; sudo port -vs install automatio; }
       - run: sudo port test automatio
       - name: Use the program
         run: |
