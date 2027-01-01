@@ -1,6 +1,6 @@
 # The MacPorts port of the Automatio command line tool
 
-`net/automatio/Portfile` builds [`automatio`](https://github.com/automatio-co/cli), the command line tool of [Automatio](https://automatio.ai), from source with [MacPorts](https://www.macports.org). You describe a job in plain words, a language model at automatio.ai works on it and the answer comes back in your terminal.
+`llm/automatio/Portfile` builds [`automatio`](https://github.com/automatio-co/cli), the command line tool of [Automatio](https://automatio.ai), from source with [MacPorts](https://www.macports.org). You describe a job in plain words, a language model at automatio.ai works on it and the answer comes back in your terminal.
 
 The port is checked here on a Mac with Apple silicon and on one with an Intel processor: `port lint --nitpick`, `port -vst install`, `port test`, then the installed program, its man page and its shell completions.
 
